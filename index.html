@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cultural Identity in the Age of Social Media — Interactive Wall</title>
+  <style>
+    :root {
+      --ink: #160a33;
+      --ink2: #1b1030;
+      --pink: #ff4fa3;
+      --teal: #25d6c8;
+      --yellow: #ffd166;
+      --cream: #fff7e6;
+      --card: #fffaf0;
+      --muted: #d9cff0;
+      --purple: #7b2cbf;
+      --good: #0e8f86;
+      --bad: #b81f6b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--cream);
+      font-family: Inter, "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.45;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 79, 163, .26), transparent 28%),
+        radial-gradient(circle at 88% 10%, rgba(37, 214, 200, .18), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(255, 209, 102, .12), transparent 35%),
+        var(--ink);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    /* HEADER */
+    .hero {
+      padding: 18px 0 10px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    h1 {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: .88;
+      letter-spacing: -.04em;
+      margin: 12px 0 14px;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      display: block;
+      font-size: .36em;
+      letter-spacing: .02em;
+      color: var(--yellow);
+      margin: 10px 0 4px;
+    }
+
+    h1 strong {
+      color: var(--pink);
+      text-shadow: 0 0 30px rgba(255, 79, 163, .38);
+    }
+
+    .subtitle {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(17px, 2vw, 24px);
+      max-width: 760px;
+      margin: 0 0 10px;
+    }
+
+    .lede {
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 15px;
+      margin: 0 0 18px;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin: 38px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-family: "Arial Black", Impact, sans-serif;
+      text-transform: uppercase;
+      font-size: clamp(24px, 3vw, 34px);
+      margin: 0;
+      letter-spacing: -.02em;
+    }
+
+    .section-head .tag {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      background: var(--pink);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .section-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: var(--yellow);
+      font-size: 18px;
+      margin: 6px 0 8px;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 18px;
+      max-width: 820px;
+    }
+
+    /* TASK 1: ALGORITHM */
+    .round {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .round h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .round p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .topic {
+      background: var(--card);
+      color: var(--ink2);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 14px 14px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: .18s;
+    }
+
+    .topic:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink);
+    }
+
+    .topic.active {
+      background: var(--teal);
+      border-color: var(--good);
+    }
+
+    .topic .country {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--purple);
+      margin-bottom: 4px;
+    }
+
+    .topic .topic-name {
+      display: block;
+      font-size: 15px;
+    }
+
+    .algorithm-result {
+      display: none;
+      margin-top: 14px;
+      background: var(--ink2);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    .algorithm-result.show { display: block; }
+
+    .algorithm-result .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--teal);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .algorithm-result .plus {
+      color: var(--cream);
+    }
+
+    .algorithm-result .plus b { color: var(--yellow); }
+
+    /* TASK 2: STEREOTYPES */
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .country-card {
+      background: var(--card);
+      color: var(--ink2);
+      border-radius: 24px;
+      padding: 18px;
+      border: 2px solid rgba(255, 255, 255, .5);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, .2);
+    }
+
+    .country-card h3 {
+      font-family: "Arial Black", Impact, sans-serif;
+      text-transform: uppercase;
+      font-size: 22px;
+      margin: 0 0 4px;
+      letter-spacing: -.02em;
+    }
+
+    .country-card .instruction {
+      font-size: 12px;
+      color: #5b4b7a;
+      margin: 0 0 12px;
+    }
+
+    .stereotype {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f6edff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 13px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: .15s;
+    }
+
+    .stereotype:hover { border-color: var(--purple); }
+
+    .stereotype input {
+      margin-top: 2px;
+      accent-color: var(--purple);
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+    }
+
+    .check-btn {
+      margin-top: 10px;
+      background: var(--ink2);
+      color: var(--cream);
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .check-btn:hover { background: var(--purple); }
+
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin: 8px 0;
+      border-left: 6px solid;
+    }
+
+    .result-item.is-true {
+      background: #e6fffb;
+      border-left-color: var(--good);
+    }
+
+    .result-item.is-false {
+      background: #ffe8f3;
+      border-left-color: var(--bad);
+    }
+
+    .truth-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .is-true .truth-badge {
+      background: var(--good);
+      color: #fff;
+    }
+
+    .is-false .truth-badge {
+      background: var(--bad);
+      color: #fff;
+    }
+
+    .explain {
+      display: block;
+      margin-top: 4px;
+      color: #4a3a66;
+      font-size: 12.5px;
+    }
+
+    /* TASK 9 / FINAL */
+    .final-card {
+      background: linear-gradient(135deg, rgba(255, 79, 163, .16), rgba(37, 214, 200, .14));
+      border: 2px solid rgba(255, 255, 255, .2);
+      border-radius: 24px;
+      padding: 22px;
+      margin-top: 22px;
+      margin-bottom: 20px;
+    }
+
+    .final-card h2 {
+      font-family: "Arial Black", Impact, sans-serif;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+    }
+
+    .final-card p {
+      color: var(--muted);
+      max-width: 820px;
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .final-card b {
+      color: var(--yellow);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 820px) {
+      .topic-grid { grid-template-columns: 1fr; }
+      .country-grid { grid-template-columns: 1fr; }
+      .page { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="hero">
+    <div class="eyebrow">Outcomes Advanced · Unit 3 · Culture &amp; Identity</div>
+    <h1>
+      Cultural Identity
+      <span>in the age of</span>
+      <strong>Social Media</strong>
+    </h1>
+    <p class="subtitle">Identity is no longer only inherited — it is performed, shared, and negotiated online.</p>
+    <p class="lede">
+      Social media does not erase cultural identity — it redistributes power over it.
+      In this interactive wall, you will play the algorithm, boost cultural content, and test how viral stereotypes shape what people think is “true” about a country.
+    </p>
+  </header>
+
+  <!-- TASKS 1–3 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Tasks 1–3 · Algorithm Choice</h2>
+      <span class="tag">You are the algorithm</span>
+    </div>
+    <p class="section-sub">What will happen if the algorithm chooses?</p>
+    <p class="section-note">
+      <b>Your role:</b> You are a social media algorithm. Choose one topic you will promote in each round, then see what happens next — to the culture, the audience, and the stereotypes.
+    </p>
+
+    <div id="rounds"></div>
+  </section>
+
+  <!-- TASKS 4–8 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Tasks 4–8 · Stereotype Check</h2>
+      <span class="tag">Fact or viral myth?</span>
+    </div>
+    <p class="section-sub">Stereotypes? Why does it matter?</p>
+    <p class="section-note">
+      Algorithms do not only boost football or music — they also amplify and repeat national stereotypes.
+      For each country, <b>select 1 to 3 statements you think are TRUE facts</b> (some countries have 1 true fact, some have 2, and some have 3), then press <b>Check</b>.
+    </p>
+
+    <div class="country-grid" id="countries"></div>
+  </section>
+
+  <!-- TASK 9 -->
+  <section class="section">
+    <div class="final-card">
+      <div class="eyebrow">Task 9 · Final reflection</div>
+      <h2>Who controls the algorithm?</h2>
+      <p>
+        Our media are built on intensive algorithms — algorithms that are ultimately managed, controlled, and shaped by humans.
+        The feed does not decide what culture means on its own: people design the rules, choose the metrics, and decide what gets boosted.
+      </p>
+      <p>
+        <b>Ask yourself:</b> Who is represented — and who is left outside the frame? Who benefits from this version of identity? What can we do to make digital culture more inclusive and more honest?
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  /* ================= TASKS 1–3: YOU ARE THE ALGORITHM ================= */
+  const rounds = [
+    {
+      title: "Task 1 · Sport",
+      note: "The algorithm loves a winner. Which sporting identity gets the boost?",
+      topics: [
+        {
+          country: "Brazil",
+          name: "Brazilian football",
+          plus: `Brazilian football is boosted. The world starts to associate Brazil with <b>joy, creativity, and collective identity</b>. Football becomes a cultural export — but it also risks reducing a whole country to one sport. Is that <b>superficial</b> or is it a real source of pride?`
+        },
+        {
+          country: "Jamaica",
+          name: "Jamaican sprinting",
+          plus: `Jamaican athletics is boosted. The feed fills with speed, rhythm, and national pride. A small island <b>dominates</b> a global conversation — but does the algorithm let Jamaicans define themselves beyond the track?`
+        },
+        {
+          country: "Norway",
+          name: "Norwegian winter sports",
+          plus: `Norwegian winter sports is boosted. The feed becomes quiet, cold, and precise. Norway’s <b>roots</b> in nature and endurance are visible — but the algorithm may make this look like the only “real” Norwegian identity.`
+        }
+      ]
+    },
+    {
+      title: "Task 2 · Music",
+      note: "Music travels fast. Which sound gets the algorithm’s attention?",
+      topics: [
+        {
+          country: "South Korea",
+          name: "K-pop",
+          plus: `K-pop is boosted. Korean language, fashion, and fandom culture go global. This is real <b>cultural mobility</b> — but the algorithm often flattens a whole industry into one polished aesthetic. Fans <b>grasp</b> the surface; do they grasp the history?`
+        },
+        {
+          country: "Nigeria",
+          name: "Afrobeats",
+          plus: `Afrobeats is boosted. Nigerian artists and producers reach a global audience. The feed starts to <b>break down</b> the old “dangerous Africa” stereotype — but the algorithm still rewards a very specific, export-friendly version of Nigerian identity.`
+        },
+        {
+          country: "India",
+          name: "Bollywood",
+          plus: `Bollywood is boosted. Colour, dance, and melodrama <b>dominate</b> the feed. A huge cultural industry becomes visible — but global audiences may <b>misinterpret</b> one film genre as the whole of Indian culture.`
+        }
+      ]
+    },
+    {
+      title: "Task 3 · Food &amp; style",
+      note: "The algorithm loves a pretty plate. Which cultural aesthetic gets amplified?",
+      topics: [
+        {
+          country: "Mexico",
+          name: "Mexican cuisine",
+          plus: `Mexican cuisine is boosted. Tacos, moles, and street food go global. The feed celebrates flavour — but it can also turn a deep, regional food culture into a <b>superficial</b> trend. Who gets to <b>dominate</b> the narrative: cooks or brands?`
+        },
+        {
+          country: "Japan",
+          name: "Japanese anime",
+          plus: `Anime is boosted. Japanese storytelling and visual style reach millions. This creates real cultural <b>autonomy</b> for fans — but the algorithm may reduce Japan to one export and ignore everything else.`
+        },
+        {
+          country: "France",
+          name: "French fashion",
+          plus: `French fashion is boosted. The feed fills with elegance, couture, and “French girl” aesthetics. France’s cultural <b>dominance</b> is reinforced — but the algorithm often sells a stereotype, not the messy reality of a multicultural country.`
+        }
+      ]
+    }
+  ];
+
+  const roundsEl = document.getElementById("rounds");
+
+  rounds.forEach((round, rIndex) => {
+    const roundDiv = document.createElement("div");
+    roundDiv.className = "round";
+
+    roundDiv.innerHTML = `
+      <h3>${round.title}</h3>
+      <p>${round.note}</p>
+      <div class="topic-grid">
+        ${round.topics.map((t, tIndex) => `
+          <button class="topic" data-round="${rIndex}" data-topic="${tIndex}">
+            <span class="country">${t.country}</span>
+            <span class="topic-name">${t.name}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="algorithm-result" id="result-${rIndex}"></div>
+    `;
+
+    roundsEl.appendChild(roundDiv);
+  });
+
+  roundsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".topic");
+    if (!btn) return;
+
+    const rIndex = Number(btn.dataset.round);
+    const tIndex = Number(btn.dataset.topic);
+    const round = rounds[rIndex];
+    const topic = round.topics[tIndex];
+
+    const roundEl = btn.closest(".round");
+    roundEl.querySelectorAll(".topic").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const resultEl = document.getElementById(`result-${rIndex}`);
+    resultEl.className = "algorithm-result show";
+    resultEl.innerHTML = `
+      <div class="label">Algorithm decision</div>
+      <div class="plus">${topic.plus}</div>
+    `;
+  });
+
+  /* ================= TASKS 4–8: STEREOTYPE CHECK ================= */
+  const countries = [
+    {
+      name: "Task 4 · England",
+      statements: [
+        {
+          text: "British people drink a lot of tea.",
+          isTrue: true,
+          explain: "TRUE: British Council LearnEnglish Teens confirms it is based on reality — tea is a genuine everyday ritual, with around 100 million cups drunk daily in the UK."
+        },
+        {
+          text: "British people have a “stiff upper lip” and never show emotions.",
+          isTrue: false,
+          explain: "FALSE STEREOTYPE: Emotional reserve is individual — the British Council notes some people are open and expressive, while others are private."
+        },
+        {
+          text: "British food is terrible.",
+          isTrue: false,
+          explain: "FALSE STEREOTYPE: A classic myth. The UK has absorbed cuisines from around the world — chicken tikka masala is often called a national dish."
+        }
+      ]
+    },
+    {
+      name: "Task 5 · Spain",
+      statements: [
+        {
+          text: "Spaniards take a siesta every single day.",
+          isTrue: false,
+          explain: "FALSE STEREOTYPE: Spain invented the siesta, but modern work schedules mean most people are at work during those hours. Only small children and retired people can regularly take one."
+        },
+        {
+          text: "Flamenco is a national tradition that all Spaniards know how to dance.",
+          isTrue: false,
+          explain: "FALSE STEREOTYPE: Flamenco is native to Andalusia, in the south. Outside that region it is often performed for tourists — Spain has many other regional dances."
+        },
+        {
+          text: "Spain is one of the world’s largest producers of olive oil and Spaniards work some of the longest hours in Europe.",
+          isTrue: true,
+          explain: "TRUE: Spain produces around 40% of the world’s olive oil (International Olive Council) and Eurostat/OECD data show Spaniards work longer hours than Germans."
+        }
+      ]
+    },
+    {
+      name: "Task 6 · Nigeria",
+      statements: [
+        {
+          text: "Nigeria is the world’s fraud capital.",
+          isTrue: false,
+          explain: "FALSE STEREOTYPE: Oxford’s 2024 Cybercrime Index ranked Nigeria 6th, behind Russia, Ukraine, China, the US, and Romania. FBI data shows most traceable advance-fee fraud originates in the US, not Nigeria."
+        },
+        {
+          text: "Nigeria is Africa’s largest oil producer.",
+          isTrue: true,
+          explain: "TRUE: Nigeria is Africa’s largest oil producer and one of the continent’s largest economies."
+        },
+        {
+          text: "Nigeria is home to Nollywood, one of the world’s largest film industries by output.",
+          isTrue: true,
+          explain: "TRUE: Nollywood produces thousands of films a year and is one of the largest film industries in the world by volume — a major cultural export."
+        }
+      ]
+    },
+    {
+      name: "Task 7 · China",
+      statements: [
+        {
+          text: "Chinese people are all “model minority” high achievers.",
+          isTrue: false,
+          explain: "FALSE STEREOTYPE: The “model minority” label is a myth that ignores huge diversity in Chinese communities and puts pressure on individuals."
+        },
+        {
+          text: "Chinese parents are all “tiger parents” who force their children to study.",
+          isTrue: false,
+          explain: "FALSE STEREOTYPE: Research shows many Chinese parents are relaxed and prioritise their children’s happiness — the “tiger parent” image is a media construction."
+        },
+        {
+          text: "Chinese culture places a strong emphasis on family ties, and China is the world’s largest producer of tea.",
+          isTrue: true,
+          explain: "TRUE: Close family ties and filial piety are well-documented in Chinese cultural traditions, and China is the world’s largest tea producer (FAO data)."
+        }
+      ]
+    },
+    {
+      name: "Task 8 · France",
+      statements: [
+        {
+          text: "French people are rude, especially in Paris.",
+          isTrue: false,
+          explain: "FALSE STEREOTYPE: People often generalise from one bad interaction with a tired waiter. Rudeness exists everywhere; it is not a national trait."
+        },
+        {
+          text: "France is the most visited country in the world for international tourists.",
+          isTrue: true,
+          explain: "TRUE: UNWTO data consistently place France as the world’s top destination for international tourist arrivals — around 100 million per year."
+        },
+        {
+          text: "France is a secular state with no official state religion, and the baguette is protected by UNESCO as intangible cultural heritage.",
+          isTrue: true,
+          explain: "TRUE: France’s principle of laïcité separates religion from the state, and the “baguette tradition” was added to UNESCO’s Intangible Cultural Heritage list in 2022."
+        }
+      ]
+    }
+  ];
+
+  const countriesEl = document.getElementById("countries");
+
+  countries.forEach((country, cIndex) => {
+    const card = document.createElement("div");
+    card.className = "country-card";
+
+    card.innerHTML = `
+      <h3>${country.name}</h3>
+      <p class="instruction">Select 1 to 3 statements you think are TRUE facts. Then press Check.</p>
+      <div class="statements">
+        ${country.statements.map((s, sIndex) => `
+          <label class="stereotype">
+            <input type="checkbox" data-country="${cIndex}" data-statement="${sIndex}">
+            <span class="text">${s.text}</span>
+          </label>
+        `).join("")}
+      </div>
+      <button class="check-btn" data-country="${cIndex}">Check</button>
+      <div class="result-box" id="country-result-${cIndex}"></div>
+    `;
+
+    countriesEl.appendChild(card);
+  });
+
+  countriesEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".check-btn");
+    if (!btn) return;
+
+    const cIndex = Number(btn.dataset.country);
+    const country = countries[cIndex];
+    const resultEl = document.getElementById(`country-result-${cIndex}`);
+
+    let html = "";
+    let totalTrue = 0;
+
+    country.statements.forEach((s) => {
+      const isTrue = s.isTrue;
+      if (isTrue) totalTrue++;
+
+      const typeClass = isTrue ? "is-true" : "is-false";
+      const badge = isTrue ? "TRUE FACT" : "FALSE STEREOTYPE";
+
+      html += `
+        <div class="result-item ${typeClass}">
+          <span class="truth-badge">${badge}</span>
+          <b>${s.text}</b>
+          <span class="explain">${s.explain}</span>
+        </div>
+      `;
+    });
+
+    resultEl.className = "result-box show";
+    resultEl.innerHTML = `
+      <div style="font-size:12px;font-weight:900;margin-bottom:6px;color:#4a3a66;">
+        Correct answer for ${country.name}: <b>${totalTrue} true statement${totalTrue > 1 ? "s" : ""}</b> out of 3.
+      </div>
+      ${html}
+    `;
+  });
+</script>
+</body>
+</html>
